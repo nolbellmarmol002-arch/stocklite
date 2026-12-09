@@ -15,7 +15,8 @@
   <main>
     <section>
       <h2>Registrar producto</h2>
-      <form id="formProducto">
+      
+      <form id="formProducto" novalidate>
         <label>Nombre <input type="text" id="txtNombre" required></label>
         <label>Categoría <input type="text" id="txtCategoria" required></label>
         <label>Precio <input type="number" id="txtPrecio" step="0.01" required></label>
@@ -23,6 +24,7 @@
         <button type="submit" id="btnGuardar">Guardar</button>
         <button type="button" id="btnCancelar" style="display:none">Cancelar</button>
       </form>
+      <p id="mensajeProducto" role="alert"></p>
     </section>
 
     <section>
