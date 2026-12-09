@@ -53,6 +53,29 @@ function mostrarMensaje(texto, esError) {
   mensaje.className = esError ? "mensaje-error" : "mensaje-ok";
 }
 
+// HU-11: show a message under the product form (error in red, success in green)
+function mostrarMensajeProducto(texto, esError) {
+  const mensaje = document.getElementById("mensajeProducto");
+  mensaje.textContent = texto;
+  mensaje.className = esError ? "mensaje-error" : "mensaje-ok";
+}
+
+// HU-11: return an error text, or "" if the product data is valid
+function validarProducto(datos) {
+  if (datos.nombre === "") return "El nombre es obligatorio.";
+  if (datos.categoria === "") return "La categoría es obligatoria.";
+  if (isNaN(datos.precio) || datos.precio < 0) return "El precio debe ser un número igual o mayor que cero.";
+  if (isNaN(datos.cantidad) || datos.cantidad < 0) return "La cantidad debe ser un número entero igual o mayor que cero.";
+
+  // No duplicated names (ignoring upper/lower case and the product being edited)
+  const duplicado = obtenerProductos().some(function (p) {
+    return p.nombre.toLowerCase() === datos.nombre.toLowerCase() && p.id !== idEditando;
+  });
+  if (duplicado) return "Ya existe un producto con ese nombre.";
+
+  return "";
+}
+
 // Fill the product selector used by the movement form
 function llenarSelectProductos() {
   const select = document.getElementById("selProducto");
@@ -110,7 +133,7 @@ function obtenerProductosFiltrados() {
   });
 }
 
-// ---------- Products (HU-01 to HU-04, HU-09, HU-10) ----------
+// ---------- Products (HU-01 to HU-04, HU-09, HU-10, HU-11) ----------
 
 // HU-02, HU-09 and HU-10: draw the list of products
 function mostrarProductos() {
@@ -200,7 +223,7 @@ function eliminarProducto(id) {
   mostrarProductos();
 }
 
-// HU-01 and HU-03: create a new product or update the one being edited
+// HU-01, HU-03 and HU-11: validate, then create or update a product
 document.getElementById("formProducto").addEventListener("submit", function (evento) {
   evento.preventDefault();
 
@@ -210,6 +233,13 @@ document.getElementById("formProducto").addEventListener("submit", function (eve
     precio: parseFloat(document.getElementById("txtPrecio").value),
     cantidad: parseInt(document.getElementById("txtCantidad").value, 10)
   };
+
+  // HU-11: stop here if the data is not valid
+  const error = validarProducto(datos);
+  if (error !== "") {
+    mostrarMensajeProducto(error, true);
+    return;
+  }
 
   const productos = obtenerProductos();
 
@@ -225,6 +255,7 @@ document.getElementById("formProducto").addEventListener("submit", function (eve
   guardarProductos(productos);
   cancelarEdicion();
   mostrarProductos();
+  mostrarMensajeProducto("Producto guardado correctamente.", false);
 });
 
 document.getElementById("btnCancelar").addEventListener("click", cancelarEdicion);
