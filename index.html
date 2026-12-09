@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockLite</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>StockLite</h1>
+    <p>Control de inventario para pequeños negocios</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Registrar producto</h2>
+      <form id="formProducto">
+        <label>Nombre <input type="text" id="txtNombre" required></label>
+        <label>Categoría <input type="text" id="txtCategoria" required></label>
+        <label>Precio <input type="number" id="txtPrecio" step="0.01" required></label>
+        <label>Cantidad <input type="number" id="txtCantidad" required></label>
+        <button type="submit" id="btnGuardar">Guardar</button>
+        <button type="button" id="btnCancelar" style="display:none">Cancelar</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Inventario</h2>
+
+      <div id="filtros">
+        <label>Buscar <input type="text" id="txtBuscar" placeholder="Nombre del producto"></label>
+        <label>Categoría
+          <select id="selFiltroCategoria">
+            <option value="">Todas</option>
+          </select>
+        </label>
+        <button type="button" id="btnLimpiarFiltros">Limpiar</button>
+      </div>
+
+      <p id="mensajeVacio">No hay productos registrados.</p>
+      <table id="tablaProductos">
+        <thead>
+          <tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="cuerpoProductos"></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Movimientos de inventario</h2>
+      <form id="formMovimiento">
+        <label>Producto <select id="selProducto"></select></label>
+        <label>Tipo
+          <select id="selTipo">
+            <option value="entrada">Entrada</option>
+            <option value="salida">Salida</option>
+          </select>
+        </label>
+        <label>Cantidad <input type="number" id="txtCantidadMovimiento" required></label>
+        <button type="submit" id="btnRegistrarMovimiento">Registrar movimiento</button>
+      </form>
+      <p id="mensajeMovimiento" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>Historial de movimientos</h2>
+      <p id="mensajeHistorialVacio">Aún no hay movimientos registrados.</p>
+      <table id="tablaHistorial">
+        <thead>
+          <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th></tr>
+        </thead>
+        <tbody id="cuerpoHistorial"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
