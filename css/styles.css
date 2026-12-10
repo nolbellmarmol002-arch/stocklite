@@ -4,7 +4,15 @@ main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
 section { background: #fff; padding: 16px; margin-bottom: 20px; border-radius: 6px; }
 label { display: block; margin-bottom: 10px; }
 input { margin-left: 8px; padding: 6px; }
+select { margin-left: 8px; padding: 6px; }
 button { padding: 8px 16px; cursor: pointer; }
 table { width: 100%; border-collapse: collapse; }
 th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
 td button { margin-right: 6px; padding: 4px 10px; }
+
+.mensaje-error { color: #b00020; font-weight: bold; }
+.mensaje-ok { color: #1b7a3a; font-weight: bold; }
+
+#filtros { margin-bottom: 12px; }
+.stock-bajo { background: #fff4e5; }
+.etiqueta-stock-bajo { color: #b45309; font-weight: bold; margin-left: 8px; }
